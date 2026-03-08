@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Happy Women's Day</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:#f6b9c7;
+font-family:'Pacifico',cursive;
+}
+
+.fadeIn{animation:fadeIn 1s forwards;}
+.fadeOut{animation:fadeOut 1s forwards;}
+
+@keyframes fadeIn{
+0%{opacity:0}
+100%{opacity:1}
+}
+@keyframes fadeOut{
+0%{opacity:1}
+100%{opacity:0}
+}
+
+/* LOGIN */
+
+#login{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:60px;
+}
+
+#cat{
+width:200px;
+}
+
+.form{
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+input{
+padding:10px;
+margin:5px;
+font-size:18px;
+width:90px;
+text-align:center;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+button{
+padding:10px 30px;
+margin-top:20px;
+border:none;
+border-radius:20px;
+background:#ff4f8b;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* MESSAGE MODAL */
+
+#messageModal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,0.4);
+opacity:0;
+pointer-events:none;
+transition:.4s;
+z-index:999;
+}
+
+#messageModal.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.modalBox{
+background:white;
+padding:40px 60px;
+border-radius:20px;
+font-size:22px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,0.3);
+min-width:420px;
+max-width:600px;
+color:#ff5c8a;
+}
+
+#modalText{
+white-space:pre-line;
+line-height:1.8;
+min-height:140px;
+margin:0;
+}
+
+/* CAT */
+
+#catScene{
+position:absolute;
+bottom:0;
+left:30px;
+width:220px;
+display:none;
+}
+
+/* FLOWER TEXT */
+
+.p{
+position:absolute;
+font-size:18px;
+pointer-events:none;
+text-shadow:
+1px 1px 0 rgba(255,255,255,0.45),
+0 0 4px rgba(255,105,180,0.25);
+}
+
+/* NEXT BUTTON */
+
+#nextBtn{
+position:fixed;
+right:40px;
+bottom:40px;
+font-size:50px;
+color:white;
+cursor:pointer;
+display:none;
+animation:arrowMove 1.2s infinite;
+z-index:10;
+}
+
+@keyframes arrowMove{
+0%{transform:translateX(0)}
+50%{transform:translateX(12px)}
+100%{transform:translateX(0)}
+}
+
+canvas{
+display:none;
+}
+
+/* ALBUM */
+
+#album{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ffd1dc,#ffb6c1);
+}
+
+/* COVER */
+
+#cover{
+width:340px;
+height:440px;
+background:linear-gradient(145deg,#ff7aa8,#ff4f8b);
+border-radius:25px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+box-shadow:0 40px 100px rgba(0,0,0,0.4);
+animation:bookFloat 4s ease-in-out infinite;
+position:relative;
+overflow:hidden;
+}
+
+@keyframes bookFloat{
+0%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+100%{transform:translateY(0)}
+}
+
+#cover h1{
+font-size:58px;
+font-family:'Great Vibes',cursive;
+margin:0;
+z-index:2;
+line-height:1.2;
+}
+
+#cover p{
+font-size:30px;
+font-family:'Great Vibes',cursive;
+margin-top:24px;
+z-index:2;
+}
+
+.title{
+color:white;
+text-shadow:
+0 0 10px white,
+0 0 30px pink,
+0 0 60px hotpink;
+position:relative;
+overflow:hidden;
+text-align:center;
+padding:0 18px;
+}
+
+.title::after{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:200%;
+height:100%;
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.7),
+transparent
+);
+animation:shine 4s infinite;
+}
+
+@keyframes shine{
+0%{left:-100%}
+100%{left:100%}
+}
+
+.sparkles span{
+position:absolute;
+font-size:16px;
+animation:sparkle 3s linear infinite;
+opacity:.7;
+pointer-events:none;
+}
+
+@keyframes sparkle{
+0%{
+transform:translateY(0) scale(.6);
+opacity:0;
+}
+50%{opacity:1}
+100%{
+transform:translateY(-120px) scale(1.2);
+opacity:0;
+}
+}
+
+.flower1,.flower2,.flower3{
+position:absolute;
+font-size:30px;
+opacity:.8;
+z-index:1;
+pointer-events:none;
+}
+
+.flower1{
+top:20px;
+left:20px;
+}
+
+.flower2{
+bottom:30px;
+right:30px;
+}
+
+.flower3{
+top:140px;
+right:25px;
+}
+
+/* BOOK */
+
+#book{
+width:980px;
+height:620px;
+display:none;
+}
+
+.page{
+width:980px;
+height:620px;
+display:flex;
+background:#f9f9f9;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 60px rgba(0,0,0,0.3);
+padding:50px;
+position:relative;
+}
+
+.left{
+width:62%;
+font-size:16px;
+font-family:'Cormorant Garamond', serif;
+font-weight:600;
+color:#7a5f67;
+line-height:1.55;
+position:relative;
+padding-left:46px;
+padding-right:18px;
+padding-top:2px;
+box-sizing:border-box;
+white-space:pre-line;
+background:
+repeating-linear-gradient(
+to bottom,
+transparent 0px,
+transparent 36px,
+rgba(120,90,100,0.10) 37px,
+rgba(120,90,100,0.10) 38px
+);
+}
+
+.left::before{
+content:"";
+position:absolute;
+top:0;
+bottom:0;
+left:22px;
+width:2px;
+background:rgba(225,120,155,0.45);
+}
+
+.left::after{
+content:"🌸";
+position:absolute;
+top:-6px;
+right:6px;
+font-size:22px;
+opacity:.8;
+}
+
+.right{
+position:absolute;
+right:50px;
+top:50%;
+transform:translateY(-50%);
+}
+
+.right img{
+width:300px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.bookCursor{
+display:inline-block;
+width:10px;
+margin-left:2px;
+color:#c96a91;
+animation:blinkCursor .8s infinite;
+}
+
+/* LETTER ICON */
+
+#letterIcon{
+position:fixed;
+right:40px;
+bottom:40px;
+font-size:52px;
+cursor:pointer;
+display:none;
+animation:letterShake 1.5s infinite;
+z-index:12;
+}
+
+@keyframes letterShake{
+0%{transform:rotate(0)}
+25%{transform:rotate(-8deg)}
+50%{transform:rotate(8deg)}
+75%{transform:rotate(-8deg)}
+100%{transform:rotate(0)}
+}
+
+/* LETTER STAGE */
+
+#overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,0.52);
+opacity:0;
+pointer-events:none;
+transition:.6s;
+z-index:50;
+backdrop-filter:blur(5px);
+}
+
+#overlay.show{
+opacity:1;
+pointer-events:auto;
+}
+
+#letterStage{
+width:min(1080px,90vw);
+height:min(720px,86vh);
+position:relative;
+border-radius:32px;
+background:
+radial-gradient(circle at 50% 20%, rgba(255,255,255,0.12), transparent 35%),
+linear-gradient(180deg, rgba(255,245,250,0.16), rgba(255,255,255,0.04));
+box-shadow:
+0 30px 80px rgba(0,0,0,0.35),
+inset 0 1px 0 rgba(255,255,255,0.25);
+overflow:hidden;
+transform:scale(.92);
+opacity:0;
+transition:.55s ease;
+}
+
+#overlay.show #letterStage{
+transform:scale(1);
+opacity:1;
+}
+
+#letterStage::before{
+content:"";
+position:absolute;
+inset:-20%;
+background:
+radial-gradient(circle at 50% 22%, rgba(255,220,240,0.22), transparent 18%),
+radial-gradient(circle at 20% 80%, rgba(255,190,220,0.10), transparent 20%),
+radial-gradient(circle at 80% 75%, rgba(255,200,230,0.10), transparent 20%);
+pointer-events:none;
+}
+
+#letterTopBar{
+position:absolute;
+top:18px;
+left:24px;
+right:24px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:3;
+}
+
+#letterTopTitle{
+font-family:'Great Vibes',cursive;
+font-size:40px;
+color:white;
+text-shadow:0 0 18px rgba(255,170,210,.45);
+margin:0;
+}
+
+#closeOverlayBtn{
+width:44px;
+height:44px;
+border:none;
+border-radius:50%;
+background:rgba(255,255,255,0.16);
+color:white;
+font-size:22px;
+cursor:pointer;
+backdrop-filter:blur(4px);
+margin-top:0;
+padding:0;
+}
+
+/* cinematic spotlight */
+
+#cinemaLight{
+position:absolute;
+top:-180px;
+left:50%;
+transform:translateX(-50%);
+width:420px;
+height:420px;
+background:radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,220,235,0.12) 32%, rgba(255,200,220,0.04) 52%, transparent 72%);
+filter:blur(8px);
+pointer-events:none;
+z-index:1;
+}
+
+#letterIntro{
+position:absolute;
+top:78px;
+width:100%;
+text-align:center;
+z-index:2;
+color:#fff4f8;
+font-size:18px;
+letter-spacing:.5px;
+}
+
+#letterChoices{
+position:absolute;
+left:50%;
+top:52%;
+transform:translate(-50%,-50%);
+width:min(860px,86%);
+display:grid;
+grid-template-columns:repeat(2,minmax(260px,1fr));
+gap:30px;
+z-index:2;
+}
+
+.letterCard{
+position:relative;
+height:280px;
+border-radius:28px;
+background:linear-gradient(180deg,#fff6fb,#ffe9f2);
+box-shadow:
+0 18px 45px rgba(0,0,0,0.18),
+inset 0 1px 0 rgba(255,255,255,0.9);
+cursor:pointer;
+overflow:hidden;
+transition:.35s ease;
+border:1px solid rgba(255,160,200,0.38);
+transform-origin:center;
+}
+
+.letterCard:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:
+0 28px 58px rgba(0,0,0,0.22),
+0 0 30px rgba(255,140,190,0.16);
+}
+
+.letterCard.viewed{
+box-shadow:
+0 28px 58px rgba(0,0,0,0.22),
+0 0 30px rgba(255,140,190,0.22);
+}
+
+.letterCard.opening{
+animation:openEnvelope .72s cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+@keyframes openEnvelope{
+0%{transform:scale(1)}
+25%{transform:translateY(-8px) scale(1.03)}
+55%{transform:translateY(-14px) scale(1.06) rotate(-1deg)}
+100%{transform:translateY(-8px) scale(1.12);opacity:0}
+}
+
+.letterCard::before{
+content:"";
+position:absolute;
+left:0;
+right:0;
+top:0;
+height:54%;
+background:linear-gradient(180deg,#ffdbe9,#ffc5db);
+clip-path:polygon(0 0,100% 0,50% 100%);
+opacity:.82;
+}
+
+.letterSeal{
+position:absolute;
+left:50%;
+top:52%;
+transform:translate(-50%,-50%);
+width:74px;
+height:74px;
+border-radius:50%;
+background:radial-gradient(circle at 30% 30%, #ff8fbf, #ff3d83 72%);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+color:white;
+box-shadow:0 12px 22px rgba(255,70,130,0.35);
+z-index:2;
+}
+
+.letterCard h3{
+position:absolute;
+left:0;
+right:0;
+bottom:60px;
+text-align:center;
+margin:0;
+font-family:'Great Vibes',cursive;
+font-size:42px;
+color:#d93f7c;
+z-index:2;
+}
+
+.letterCard p{
+position:absolute;
+left:20px;
+right:20px;
+bottom:20px;
+text-align:center;
+margin:0;
+font-size:15px;
+color:#a14d73;
+z-index:2;
+line-height:1.5;
+font-family:system-ui,sans-serif;
+}
+
+.viewBadge{
+position:absolute;
+top:16px;
+right:16px;
+background:#ff4f8b;
+color:white;
+font-size:13px;
+padding:5px 12px;
+border-radius:999px;
+display:none;
+z-index:2;
+font-family:system-ui,sans-serif;
+}
+
+.letterCard.viewed .viewBadge{
+display:inline-block;
+}
+
+#viewerWrap{
+position:absolute;
+inset:90px 80px 92px 80px;
+display:none;
+z-index:3;
+}
+
+#viewerWrap.show{
+display:block;
+animation:viewerIn .35s ease;
+}
+
+@keyframes viewerIn{
+from{opacity:0;transform:translateY(18px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+#viewerPaper{
+width:100%;
+height:100%;
+background:#fff9f0;
+border-radius:24px;
+box-shadow:
+0 22px 58px rgba(0,0,0,0.24),
+inset 0 1px 0 rgba(255,255,255,.9);
+position:relative;
+overflow:hidden;
+padding:36px 42px 90px 52px;
+box-sizing:border-box;
+}
+
+#viewerPaper::before{
+content:"";
+position:absolute;
+top:0;
+bottom:0;
+left:34px;
+width:2px;
+background:rgba(255,120,150,0.35);
+}
+
+#viewerPaper::after{
+content:"";
+position:absolute;
+inset:0;
+background:
+repeating-linear-gradient(
+to bottom,
+transparent 0px,
+transparent 43px,
+rgba(0,0,0,0.075) 44px,
+rgba(0,0,0,0.075) 45px
+);
+pointer-events:none;
+}
+
+#viewerHeader{
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:relative;
+z-index:2;
+margin-bottom:16px;
+}
+
+#viewerTitle{
+font-family:'Great Vibes',cursive;
+font-size:48px;
+color:#d84581;
+margin:0;
+}
+
+#backBtn{
+margin-top:0;
+padding:8px 22px;
+font-size:15px;
+}
+
+#viewerBody{
+position:relative;
+z-index:2;
+height:calc(100% - 90px);
+overflow:auto;
+padding-right:10px;
+font-family:'Playfair Display', serif;
+font-size:24px;
+font-weight:500;
+line-height:1.8;
+color:#73545d;
+white-space:pre-line;
+}
+
+#viewerBody::-webkit-scrollbar{
+width:8px;
+}
+
+#viewerBody::-webkit-scrollbar-thumb{
+background:rgba(255,95,150,0.35);
+border-radius:999px;
+}
+
+.typeCursor{
+display:inline-block;
+width:16px;
+margin-left:2px;
+color:#c96a91;
+animation:blinkCursor .8s infinite;
+}
+
+@keyframes blinkCursor{
+0%,49%{opacity:1}
+50%,100%{opacity:0}
+}
+
+.photoSlot{
+margin:18px 0 8px 0;
+width:180px;
+height:180px;
+border:2px dashed rgba(255,100,150,0.45);
+border-radius:18px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+font-family:'Pacifico',cursive;
+font-size:14px;
+line-height:1.6;
+color:#c96a91;
+background:rgba(255,255,255,0.55);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+overflow:hidden;
+}
+
+.photoTip{
+font-size:14px;
+font-family:'Pacifico',cursive;
+color:#b76d8b;
+margin-top:10px;
+line-height:1.6;
+}
+
+#letterFooter{
+position:absolute;
+left:0;
+right:0;
+bottom:22px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:18px;
+z-index:4;
+}
+
+#progressText{
+font-size:15px;
+color:#fff4f9;
+background:rgba(255,255,255,0.12);
+padding:9px 16px;
+border-radius:999px;
+backdrop-filter:blur(4px);
+font-family:system-ui,sans-serif;
+}
+
+#endBtn{
+display:none;
+margin-top:0;
+padding:10px 26px;
+}
+
+/* FINAL SCENE */
+
+#finalScene{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+z-index:9999;
+transition:background 4s ease, opacity 2s ease;
+overflow:hidden;
+}
+
+#finalScene.show{
+opacity:1;
+pointer-events:auto;
+background:rgba(0,0,0,0.97);
+}
+
+#finalGlow{
+position:absolute;
+left:50%;
+top:52%;
+transform:translate(-50%,-50%);
+width:520px;
+height:520px;
+background:radial-gradient(circle, rgba(255,210,100,0.24) 0%, rgba(255,170,60,0.12) 28%, rgba(255,140,30,0.05) 48%, rgba(0,0,0,0) 72%);
+filter:blur(10px);
+opacity:0;
+transition:opacity 2.2s ease 2.4s;
+pointer-events:none;
+}
+
+#finalScene.show #finalGlow{
+opacity:1;
+}
+
+#finalMessage{
+font-family:'Great Vibes',cursive;
+font-size:88px;
+color:#fff7da;
+text-align:center;
+opacity:0;
+transform:scale(0.96);
+transition:opacity 4s ease 3s, transform 4s ease 3s, text-shadow 3s ease 3s;
+text-shadow:
+0 0 8px rgba(255,245,210,0.25),
+0 0 18px rgba(255,210,120,0.12),
+0 0 35px rgba(255,170,70,0.05);
+padding:0 20px;
+position:relative;
+z-index:2;
+}
+
+#finalScene.show #finalMessage{
+opacity:1;
+transform:scale(1);
+text-shadow:
+0 0 10px rgba(255,245,210,0.95),
+0 0 28px rgba(255,210,120,0.62),
+0 0 60px rgba(255,170,70,0.28),
+0 0 120px rgba(255,150,50,0.12);
+}
+
+#candleWrap{
+position:relative;
+width:120px;
+height:180px;
+display:flex;
+justify-content:center;
+align-items:flex-end;
+margin-top:28px;
+margin-bottom:0;
+opacity:0;
+transition:opacity 2s ease 2.4s;
+z-index:2;
+}
+
+#finalScene.show #candleWrap{
+opacity:1;
+}
+
+#candle{
+position:relative;
+width:44px;
+height:110px;
+background:linear-gradient(to bottom,#fff7d6,#f7e6a2);
+border-radius:10px 10px 6px 6px;
+box-shadow:
+0 0 18px rgba(255,240,180,0.15),
+inset 0 -8px 12px rgba(210,180,90,0.25);
+}
+
+#wick{
+position:absolute;
+top:-10px;
+left:50%;
+transform:translateX(-50%);
+width:4px;
+height:12px;
+background:#2b1d12;
+border-radius:4px;
+z-index:2;
+}
+
+#flame{
+position:absolute;
+top:-42px;
+left:50%;
+transform:translateX(-50%);
+width:26px;
+height:42px;
+background:radial-gradient(circle at 50% 65%,#fff6b0 0%,#ffd35a 45%,#ff8c1a 72%,rgba(255,140,26,0.08) 100%);
+border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+filter:blur(0.2px);
+box-shadow:
+0 0 18px rgba(255,210,90,0.95),
+0 0 40px rgba(255,170,40,0.55),
+0 0 70px rgba(255,150,30,0.2);
+animation:flicker 1.4s infinite ease-in-out;
+}
+
+#flameAura{
+position:absolute;
+top:-78px;
+left:50%;
+transform:translateX(-50%);
+width:120px;
+height:120px;
+background:radial-gradient(circle, rgba(255,215,110,0.45) 0%, rgba(255,170,50,0.18) 35%, rgba(255,140,30,0.06) 58%, rgba(0,0,0,0) 72%);
+filter:blur(8px);
+animation:auraPulse 2.2s infinite ease-in-out;
+pointer-events:none;
+}
+
+@keyframes auraPulse{
+0%{transform:translateX(-50%) scale(1);opacity:.8}
+50%{transform:translateX(-50%) scale(1.08);opacity:1}
+100%{transform:translateX(-50%) scale(1);opacity:.8}
+}
+
+@keyframes flicker{
+0%{transform:translateX(-50%) scale(1) rotate(-1deg)}
+25%{transform:translateX(-50%) scale(1.05,.96) rotate(1deg)}
+50%{transform:translateX(-50%) scale(.96,1.05) rotate(-1.5deg)}
+75%{transform:translateX(-50%) scale(1.04,.98) rotate(1deg)}
+100%{transform:translateX(-50%) scale(1) rotate(-1deg)}
+}
+
+.finalParticle{
+position:fixed;
+bottom:-30px;
+pointer-events:none;
+z-index:10000;
+opacity:0;
+animation:finalFloat linear forwards;
+}
+
+@keyframes finalFloat{
+0%{
+transform:translateY(0) scale(0.7);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) scale(1.15);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+   <img id="cat" src="lan.gif">
+    <div class="form">
+        <h2>Nhập thử ngày tháng năm sinh của bạng xem có gì xảy ra hong? VD: 26:01:2804</h2>
+        <input id="day" placeholder="DD">
+        <input id="month" placeholder="MM">
+        <input id="year" placeholder="YYYY">
+        <button onclick="check()">Xác nhận</button>
+    </div>
+</div>
+
+<div id="messageModal">
+    <div class="modalBox">
+        <p id="modalText"></p>
+        <button id="modalBtn" onclick="closeMessage()" style="display:none">OK</button>
+    </div>
+</div>
+
+<img id="catScene" src="meo.gif">
+
+<div id="nextBtn">➜</div>
+
+<canvas id="c" width="1600" height="460"></canvas>
+
+<div id="album">
+    <div id="cover">
+        <div class="sparkles"></div>
+        <h1 class="title">Cùng xem<br> một vài<br> lời chúc nha</h1>
+        <p>Dành cho Như Ngọc 🌸</p>
+        <div class="flower1">🌸</div>
+        <div class="flower2">🌸</div>
+        <div class="flower3">🌸</div>
+    </div>
+
+    <div id="book">
+        <div class="page">
+            <div class="left">
+Nhân dịp 8/3, tui muốn chúc Ngọc luôn thật vui,
+thật nhiều năng lượng và luôn gặp thật nhiều điều tốt
+đẹp trong cuộc sống.
+
+Mong rằng mỗi ngày của Ngọc sẽ luôn có những khoảnh khắc
+nhỏ khiến mình mỉm cười, những điều giản dị nhưng lại khiến 
+trái tim cảm thấy ấm áp.
+
+Hy vọng Ngọc sẽ luôn được yêu thương, được trân trọng và luôn
+gặp những người mang đến cho Ngọc sự tử tế và chân thành. 
+
+Mong rằng những điều Ngọc đang mong muốn, những ước
+mơ Ngọc đang theo đuổi sẽ dần trở thành hiện thực</div>
+            <div class="right"><img src="anh1.jpg"></div>
+        </div>
+
+        <div class="page">
+            <div class="left">
+Có những người xuất hiện trong cuộc sống theo một cách rất
+tự nhiên. Ban đầu có thể chỉ là vài cuộc trò chuyện bình thường,
+vài lần gặp gỡ đơn giản thôi.
+
+Nhưng sau một thời gian, người ta mới nhận ra rằng chính những khoảnh khắc
+nhỏ như vậy lại khiến mình nhớ khá lâu.
+
+Với tui, Ngọc là một người mang lại cảm giác rất dễ chịu.
+Nói chuyện với Ngọc luôn khiến mọi thứ trở nên nhẹ nhàng hơn một chút,
+giống như những ngày rất bình thường cũng có thêm một chút niềm vui.
+
+Có lẽ vì vậy mà những câu chuyện đơn giản giữa tụi mình đôi khi lại trở thành
+những kỷ niệm mà tui thấy rất đáng trân trọng.</div>
+            <div class="right"><img src="anh2.jpg"></div>
+        </div>
+
+        <div class="page">
+            <div class="left">
+Tui biết có những lúc Ngọc vẫn hay giữ mọi thứ trong lòng, 
+giữ cả những cảm xúc cũ, những điều đã qua, và cả những điều
+từng khiến mình buồn rất lâu.
+
+Nhưng rồi ai cũng sẽ đến lúc phải học cách bước ra khỏi những 
+điều không còn thuộc về hiện tại nữa. Không phải vì mình vô tâm,
+mà vì mình xứng đáng được nhẹ lòng.
+
+Có những chuyện khi đi qua rồi, mới nhận ra điều khiến mình lưu luyến
+chưa chắc là điều thật sự phù hợp để giữ lại mãi. Và đôi khi,
+buông một điều cũ đi không phải là đánh mất, mà là để nhường chỗ cho
+những điều tốt đẹp hơn đến sau này.
+
+Tui chỉ mong Ngọc đừng để bản thân mắc kẹt quá lâu trong những điều đã qua.
+Cuộc sống phía trước vẫn còn dài, và Ngọc thì vẫn còn rất nhiều điều đẹp để gặp,
+rất nhiều niềm vui để cảm nhận, và rất nhiều ngày xứng đáng để mỉm cười thật lòng.
+
+Mong Ngọc sẽ dịu dàng hơn với chính mình, bớt nghiêm khắc với trái tim mình,
+và yêu thương bản thân nhiều hơn một chút. không cần vội, chỉ cần đủ vững vàng
+để không quay lại làm mình buồn thêm nữa.
+
+Và tui thật lòng mong thời gian tới, Ngọc sẽ cười nhiều hơn,
+sống nhẹ nhàng hơn, và gặp được những điều khiến trái tim mình thấy an yên thật sự.</div>
+            <div class="right"><img src="anh3.jpg"></div>
+        </div>
+    </div>
+</div>
+
+<div id="letterIcon">💌</div>
+
+<div id="overlay">
+    <div id="letterStage">
+        <div id="cinemaLight"></div>
+
+        <div id="letterTopBar">
+            <h2 id="letterTopTitle">Một góc nhỏ cho Ngọc</h2>
+            <button id="closeOverlayBtn">✕</button>
+        </div>
+
+        <div id="letterIntro">Chọn lá thư bản thân muốn mở trước nhé 💌</div>
+
+        <div id="letterChoices">
+            <div class="letterCard" data-letter="confession">
+                <span class="viewBadge">Đã mở</span>
+                <div class="letterSeal">💗</div>
+                <h3>Thư nhỏ</h3>
+                <p>Một vài điều tui muốn nói thật rõ, thật nhẹ nhàng.</p>
+            </div>
+
+            <div class="letterCard" data-letter="surprise">
+                <span class="viewBadge">Đã mở</span>
+                <div class="letterSeal">✨</div>
+                <h3>Bất ngờ nhỏ</h3>
+                <p>Một điều dễ thương nho nhỏ đang chờ Ngọc mở ra.</p>
+            </div>
+        </div>
+
+        <div id="viewerWrap">
+            <div id="viewerPaper">
+                <div id="viewerHeader">
+                    <h3 id="viewerTitle"></h3>
+                    <button id="backBtn">Quay lại</button>
+                </div>
+                <div id="viewerBody"></div>
+            </div>
+        </div>
+
+        <div id="letterFooter">
+            <div id="progressText">Mở đủ 2 lá thư để hiện cảnh kết ✨</div>
+            <button id="endBtn">END</button>
+        </div>
+    </div>
+</div>
+
+<div id="finalScene">
+    <div id="finalGlow"></div>
+
+    <div id="finalMessage">Happy Women's Day ❤️</div>
+
+    <div id="candleWrap">
+        <div id="candle">
+            <div id="flameAura"></div>
+            <div id="flame"></div>
+            <div id="wick"></div>
+        </div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="music-main.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="endMusic" preload="auto">
+    <source src="music-ending.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const loginBox = document.getElementById("login");
+const dayInput = document.getElementById("day");
+const monthInput = document.getElementById("month");
+const yearInput = document.getElementById("year");
+const messageModal = document.getElementById("messageModal");
+const modalText = document.getElementById("modalText");
+const modalBtn = document.getElementById("modalBtn");
+const catScene = document.getElementById("catScene");
+const nextBtn = document.getElementById("nextBtn");
+const canvasEl = document.getElementById("c");
+const album = document.getElementById("album");
+const cover = document.getElementById("cover");
+const book = document.getElementById("book");
+const letterIcon = document.getElementById("letterIcon");
+const overlay = document.getElementById("overlay");
+const endBtn = document.getElementById("endBtn");
+const finalScene = document.getElementById("finalScene");
+const sparkContainer = document.querySelector(".sparkles");
+const bgMusic = document.getElementById("bgMusic");
+const endMusic = document.getElementById("endMusic");
+
+const closeOverlayBtn = document.getElementById("closeOverlayBtn");
+const letterChoices = document.getElementById("letterChoices");
+const viewerWrap = document.getElementById("viewerWrap");
+const viewerTitle = document.getElementById("viewerTitle");
+const viewerBody = document.getElementById("viewerBody");
+const backBtn = document.getElementById("backBtn");
+const progressText = document.getElementById("progressText");
+const letterCards = document.querySelectorAll(".letterCard");
+
+let pageFlipInstance = null;
+let finalParticleInterval = null;
+let audioCtx = null;
+let cursorInterval = null;
+let currentTypingToken = 0;
+const viewedLetters = new Set();
+let bookTypingTimers = [];
+let bookPagesPrepared = false;
+
+/* -------- LOGIN -------- */
+
+function check(){
+if(dayInput.value==="07" && monthInput.value==="07" && yearInput.value==="2004"){
+loginBox.classList.add("fadeOut");
+setTimeout(()=>{
+loginBox.style.display="none";
+showMessage();
+},900);
+}else{
+alert("Vậy là ngày sinh của bạng không được chọn rồi lêu lêu");
+}
+}
+
+/* -------- MUSIC -------- */
+
+function startMainMusic(){
+bgMusic.volume = 0.35;
+bgMusic.play().catch(() => {});
+}
+
+function switchToEndMusic(){
+bgMusic.pause();
+bgMusic.currentTime = 0;
+endMusic.volume = 0.5;
+endMusic.play().catch(() => {});
+}
+
+/* -------- MESSAGE -------- */
+
+function showMessage(){
+messageModal.classList.add("show");
+modalText.textContent="";
+modalBtn.style.display="none";
+
+let msg=`Chúc mừng Ngọc đã mở đúng cánh cửa nhỏ này ✨
+Tui chuẩn bị một chút bất ngờ nho nhỏ cho ngày 8/3,
+mong rằng khi xem đến cuối,
+Ngọc sẽ mỉm cười một chút.
+
+Không có gì quá lớn lao đâu,
+chỉ là vài điều dễ thương
+mà tui muốn dành riêng cho bạng trong hôm nay.
+
+Thật ra tui không giỏi chọn hoa lắm,
+nhưng khi nhìn thấy bó hoa đó,
+tui lại nghĩ nó sẽ đẹp nhất khi đến tay bạng.
+Hi vọng bạng sẽ thích món quà nhỏ này.
+
+Nhớ bật âm thanh nữa nha,
+để món quà này trọn vẹn hơn một chút 💖
+Khi nào đổi nhạc mới là kết thúc, nha nhớ để ý các góc
+trên màn hình tới khi nhạc đổi bài`;
+
+let i=0;
+
+function typing(){
+if(i<msg.length){
+modalText.textContent += msg.charAt(i);
+i++;
+setTimeout(typing,18);
+}else{
+modalBtn.style.display="inline-block";
+}
+}
+typing();
+}
+
+function closeMessage(){
+messageModal.classList.remove("show");
+setTimeout(()=>{
+catScene.style.display="block";
+startMainMusic();
+startFlowerText();
+},400);
+}
+
+/* -------- FLOWER TEXT -------- */
+
+function startFlowerText(){
+const ctx = canvasEl.getContext("2d");
+
+ctx.clearRect(0,0,canvasEl.width,canvasEl.height);
+ctx.fillStyle="white";
+ctx.font="bold 120px 'Parisienne'";
+ctx.textAlign="center";
+ctx.fillText("Happy Women's Day",canvasEl.width/2,160);
+
+ctx.font="bold 108px 'Alex Brush'";
+ctx.fillText("Như Ngọc",canvasEl.width/2,320);
+
+const data = ctx.getImageData(0,0,canvasEl.width,canvasEl.height);
+let points=[];
+
+for(let y=0;y<canvasEl.height;y+=4){
+for(let x=0;x<canvasEl.width;x+=4){
+let index=(y*canvasEl.width+x)*4;
+if(data.data[index+3]>110){
+points.push({x,y});
+}
+}
+}
+
+points.forEach((p,i)=>{
+let el=document.createElement("div");
+el.className="p";
+el.innerHTML="🌹";
+document.body.appendChild(el);
+
+el.style.left="118px";
+el.style.top=(window.innerHeight-112)+"px";
+
+setTimeout(()=>{
+el.style.transition="0.5s linear";
+el.style.left=p.x+"px";
+el.style.top=p.y+"px";
+},i*0.12);
+});
+
+setTimeout(()=>nextBtn.style.display="block",1200);
+}
+
+/* -------- NEXT -------- */
+
+nextBtn.onclick=()=>{
+document.querySelectorAll(".p").forEach(e=>e.remove());
+catScene.style.display="none";
+nextBtn.style.display="none";
+album.style.display="flex";
+};
+
+/* -------- COVER -------- */
+
+cover.onclick=()=>{
+cover.style.display="none";
+book.style.display="block";
+initBook();
+};
+
+/* -------- BOOK -------- */
+
+function prepareBookPages(){
+if(bookPagesPrepared) return;
+const leftPages = document.querySelectorAll(".page .left");
+leftPages.forEach((el)=>{
+el.dataset.fullText = el.textContent;
+el.dataset.typed = "false";
+el.textContent = "";
+});
+bookPagesPrepared = true;
+}
+
+function clearBookTyping(){
+bookTypingTimers.forEach(timer=>clearTimeout(timer));
+bookTypingTimers = [];
+}
+
+function addBookCursor(el){
+if(!el.querySelector(".bookCursor")){
+const span = document.createElement("span");
+span.className = "bookCursor";
+span.textContent = "|";
+el.appendChild(span);
+}
+}
+
+function removeBookCursor(el){
+const cursor = el.querySelector(".bookCursor");
+if(cursor) cursor.remove();
+}
+
+function runBookTyping(pageIndex){
+const leftPages = document.querySelectorAll(".page .left");
+const el = leftPages[pageIndex];
+if(!el) return;
+if(el.dataset.typed === "true") return;
+
+clearBookTyping();
+el.textContent = "";
+const fullText = el.dataset.fullText || "";
+let i = 0;
+
+function typeStep(){
+removeBookCursor(el);
+
+if(i < fullText.length){
+el.append(document.createTextNode(fullText.charAt(i)));
+addBookCursor(el);
+i++;
+const t = setTimeout(typeStep, 18);
+bookTypingTimers.push(t);
+}else{
+removeBookCursor(el);
+el.dataset.typed = "true";
+}
+}
+
+typeStep();
+}
+
+function initBook(){
+if(pageFlipInstance) return;
+
+pageFlipInstance = new St.PageFlip(book,{
+width:980,
+height:620
+});
+
+pageFlipInstance.loadFromHTML(document.querySelectorAll(".page"));
+prepareBookPages();
+
+setTimeout(()=>{
+runBookTyping(0);
+},100);
+
+pageFlipInstance.on("flip",(e)=>{
+runBookTyping(e.data);
+if(e.data===2){
+letterIcon.style.display="block";
+}
+});
+}
+
+/* -------- LETTER ICON -------- */
+
+letterIcon.onclick=()=>{
+overlay.classList.add("show");
+updateProgress();
+};
+
+closeOverlayBtn.onclick=()=>{
+overlay.classList.remove("show");
+hideViewer();
+};
+
+backBtn.onclick=()=>{
+hideViewer();
+};
+
+function hideViewer(){
+stopCursorBlink();
+viewerWrap.classList.remove("show");
+setTimeout(()=>{
+letterChoices.style.display="grid";
+},180);
+}
+
+/* -------- LETTER CONTENTS -------- */
+
+const letterContents = {
+confession: {
+title: "Lá thư nhỏ",
+speed: 32,
+html: `Có một điều tui cũng muốn nói rõ với Ngọc, thật lòng và đàng hoàng.
+
+Những điều hôm nay, từ bó hoa cho tới những dòng này, đều là những điều tui tự nguyện muốn làm.
+
+Không phải vì tui mong Ngọc phải nghĩ nhiều hơn, cũng không phải để Ngọc thấy áp lực
+hay cảm thấy mình cần phải đáp lại điều gì.
+
+Đơn giản là vì trong lòng tui, Ngọc xứng đáng với những điều dịu dàng như vậy,
+xứng đáng được nhận sự quan tâm,được trân trọng và được đối xử bằng tất cả sự chân thành.
+
+Tui làm những điều này không phải để làm khó Ngọc, mà là vì chính tui muốn làm.
+Muốn dành cho Ngọc một chút gì đó đẹp đẽ vào một ngày mà tui thấy
+Ngọc nên được nhận nhiều hơn thế.
+
+Tui cũng hi vọng rằng những điều tui làm sẽ không khiến Ngọc phải nặng lòng,
+không làm Ngọc thấy khó xử, và càng không khiến giữa hai đứa mình có thêm khoảng cách.
+
+Tui không mong Ngọc phải thay đổi cảm xúc của mình, cũng không mong Ngọc phải nhìn mọi thứ khác đi chỉ vì những điều này.
+
+Tui chỉ mong rằng tụi mình vẫn có thể ở cạnh nhau một cách thoải mái,
+vẫn có thể nói chuyện với nhau như trước, vẫn giữ được sự dễ chịu và vui vẻ
+mà hai đứa đã từng có.
+Nên Ngọc cứ thoải mái là chính mình thôi, đừng phải bận lòng quá nhiều.
+
+Chỉ cần Ngọc vui, và không thấy những điều này trở thành gánh nặng, thì với tui như vậy đã là đủ rồi.`
+},
+surprise: {
+title: "Bất ngờ nho nhỏ",
+html: `Nhân ngày 8/3 thì tất nhiên cô gái nhỏ này cũng phải có lời chúc riêng nữa chứ 🌸✨
+<div class="photoSlot">
+<img src="anh4.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+</div>
+<div class="photoTip">
+8/3 của cô gái nhỏ cũng phải thật dễ thương nha 🎀
+</div>
+Chúc bé lúc nào cũng thật ngoan, hay ăn chóng lớn, càng lớn càng xinh xắn
+và luôn đáng yêu hết phần thiên hạ nha 💖
+
+Mong bé mỗi ngày đều thật vui, luôn được yêu thương, ôm ấp và lớn lên thật bình an, khỏe mạnh.
+
+Chúc hai mẹ con đều có một ngày 8/3 thật vui, thật ấm áp 💕`
+}
+};
+
+function openLetter(type, card){
+const content = letterContents[type];
+if(!content) return;
+
+card.classList.add("opening");
+
+setTimeout(()=>{
+card.classList.remove("opening");
+
+viewerTitle.textContent = content.title;
+viewerBody.innerHTML = "";
+letterChoices.style.display="none";
+viewerWrap.classList.add("show");
+
+const thisToken = ++currentTypingToken;
+typeLetterContent(content.html, thisToken, content.speed || 16, ()=>{
+viewedLetters.add(type);
+card.classList.add("viewed");
+updateProgress();
+});
+},620);
+}
+
+function typeLetterContent(html, token, speed, done){
+viewerBody.innerHTML = "";
+startCursorBlink();
+let i = 0;
+
+function typing(){
+if(token !== currentTypingToken) return;
+
+if(i < html.length){
+
+if(html.substring(i, i + 4) === "<div"){
+let end = html.indexOf("</div>", i);
+if(end !== -1){
+appendWithoutCursor(html.substring(i, end + 6));
+i = end + 6;
+playTypeSound(true);
+setTimeout(typing, 35);
+return;
+}
+}
+
+if(html.substring(i, i + 4) === "<img"){
+let end = html.indexOf(">", i);
+if(end !== -1){
+appendWithoutCursor(html.substring(i, end + 1));
+i = end + 1;
+playTypeSound(true);
+setTimeout(typing, 35);
+return;
+}
+}
+
+appendChar(html.charAt(i));
+playTypeSound(false);
+i++;
+setTimeout(typing, speed);
+
+}else{
+stopCursorBlink();
+if(done) done();
+}
+}
+
+typing();
+}
+
+function appendChar(char){
+removeCursor();
+viewerBody.innerHTML += char;
+addCursor();
+viewerBody.scrollTop = viewerBody.scrollHeight;
+}
+
+function appendWithoutCursor(chunk){
+removeCursor();
+viewerBody.innerHTML += chunk;
+addCursor();
+viewerBody.scrollTop = viewerBody.scrollHeight;
+}
+
+function addCursor(){
+if(!viewerBody.querySelector(".typeCursor")){
+viewerBody.innerHTML += '<span class="typeCursor">|</span>';
+}
+}
+
+function removeCursor(){
+const cursor = viewerBody.querySelector(".typeCursor");
+if(cursor) cursor.remove();
+}
+
+function startCursorBlink(){
+stopCursorBlink();
+addCursor();
+cursorInterval = setInterval(()=>{
+const cursor = viewerBody.querySelector(".typeCursor");
+if(cursor){
+cursor.style.visibility = cursor.style.visibility === "hidden" ? "visible" : "hidden";
+}
+},400);
+}
+
+function stopCursorBlink(){
+if(cursorInterval){
+clearInterval(cursorInterval);
+cursorInterval = null;
+}
+removeCursor();
+}
+
+function updateProgress(){
+const count = viewedLetters.size;
+if(count < 2){
+progressText.textContent = `Đã mở ${count}/2 lá thư • Mở đủ 2 lá để hiện cảnh kết ✨`;
+endBtn.style.display = "none";
+}else{
+progressText.textContent = "Em đã mở đủ 2 lá thư rồi 💖";
+endBtn.style.display = "inline-block";
+}
+}
+
+/* -------- TYPE SOUND -------- */
+
+function ensureAudio(){
+if(!audioCtx){
+const Ctx = window.AudioContext || window.webkitAudioContext;
+if(Ctx){
+audioCtx = new Ctx();
+}
+}
+if(audioCtx && audioCtx.state === "suspended"){
+audioCtx.resume();
+}
+}
+
+function playTypeSound(isChunk){
+ensureAudio();
+if(!audioCtx) return;
+
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+
+osc.type = "triangle";
+osc.frequency.value = isChunk ? 520 : 720;
+gain.gain.value = 0.0001;
+
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+
+const now = audioCtx.currentTime;
+gain.gain.exponentialRampToValueAtTime(0.02, now + 0.005);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + (isChunk ? 0.05 : 0.028));
+
+osc.start(now);
+osc.stop(now + (isChunk ? 0.06 : 0.03));
+}
+
+/* -------- END EFFECT -------- */
+
+endBtn.onclick=()=>{
+overlay.classList.remove("show");
+
+setTimeout(()=>{
+switchToEndMusic();
+finalScene.classList.add("show");
+startFinalParticles();
+},500);
+};
+
+function startFinalParticles(){
+if(finalParticleInterval) return;
+
+const arr=["✨","⭐","🌸","💖"];
+
+finalParticleInterval=setInterval(()=>{
+let el=document.createElement("div");
+el.className="finalParticle";
+el.innerHTML=arr[Math.floor(Math.random()*arr.length)];
+el.style.left=Math.random()*window.innerWidth+"px";
+el.style.fontSize=(18 + Math.random()*22)+"px";
+el.style.animationDuration=(4 + Math.random()*3)+"s";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),7000);
+},220);
+}
+
+/* -------- COVER SPARKLES -------- */
+
+setInterval(()=>{
+let s=document.createElement("span");
+s.innerHTML="✨";
+s.style.left=Math.random()*300+"px";
+s.style.bottom="0px";
+sparkContainer.appendChild(s);
+setTimeout(()=>s.remove(),3000);
+},400);
+
+/* -------- FIX OPEN LETTERS -------- */
+
+letterCards.forEach(card=>{
+card.addEventListener("click", ()=>{
+const type = card.dataset.letter;
+openLetter(type, card);
+});
+});
+</script>
+
+</body>
+</html>
